@@ -2,7 +2,7 @@
 # Base image pinned by digest (reproducible builds); Dependabot proposes digest updates weekly.
 
 # ---- build stage: install pinned dependencies into an isolated venv ----
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 AS builder
+FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS builder
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
@@ -13,7 +13,7 @@ COPY app/ /srv/app/
 RUN /opt/venv/bin/python -m compileall -q /srv/app /opt/venv
 
 # ---- runtime stage: no build tooling, no pip in the venv, non-root user ----
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 AS runtime
+FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS runtime
 ARG APP_VERSION=0.0.0-dev
 LABEL org.opencontainers.image.title="pulse-api" \
       org.opencontainers.image.description="Small FastAPI workload for the DevOps portfolio" \
